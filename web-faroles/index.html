@@ -1,266 +1,84 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CompraYa by Avril Store | Faroles Navideños con Nieve en Movimiento</title>
-    <meta name="description" content="Compra faroles navideños musicales con nieve en movimiento y luz LED cálida. Contraentrega en Lima y envíos seguros a todo el Perú por Shalom y Olva.">
-    
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        pine: {
-                            DEFAULT: '#14362B',
-                            dark: '#0C221B',
-                            light: '#1E4D3E'
-                        },
-                        gold: {
-                            DEFAULT: '#D97706',
-                            light: '#F59E0B',
-                            soft: '#FEF3C7'
-                        },
-                        crimson: {
-                            DEFAULT: '#B91C1C',
-                            dark: '#991B1B'
-                        },
-                        cream: '#FAF8F5'
-                    }
-                }
-            }
+// Catálogo local directo (sin depender de Supabase)
+const PRODUCTOS_LOCALES = [
+    {
+        id: 'farol-hexagonal-nieve',
+        nombre: 'Farol Navideño Clásico con Nieve en Movimiento',
+        descripcion: 'Farol hexagonal estilo vintage con efecto continuo de nieve brillante, luz LED cálida y melodías navideñas. Disponible en 4 modelos.',
+        precio: 129.00,
+        precio_anterior: 159.00,
+        stock: 8,
+        activo: true,
+        destacado: true,
+        imagen_url: 'img/avcn-08.jfif',
+        video_url: '',
+        especificaciones: {
+            medidas: '26 cm alto x 12 cm ancho',
+            alimentacion: 'Cable USB incluido o 3 pilas AA',
+            musica: '8 melodías navideñas con interruptor'
         }
-    </script>
+    },
+    {
+        id: 'farol-quinque-nieve',
+        nombre: 'Farol Navideño Tipo Quinqué con Nieve',
+        descripcion: 'Diseño elegante tipo lámpara de kerosene con nieve giratoria en movimiento continuo y luz LED cálida. Disponible en 3 modelos.',
+        precio: 119.00,
+        precio_anterior: 149.00,
+        stock: 6,
+        activo: true,
+        destacado: true,
+        imagen_url: 'img/avcn-09.jfif',
+        video_url: '',
+        especificaciones: {
+            medidas: '24 cm alto x 10 cm ancho',
+            alimentacion: 'Cable USB incluido o 3 pilas AA',
+            musica: '8 melodías navideñas con interruptor'
+        }
+    },
+    {
+        id: 'farol-cuadrado-panoramico',
+        nombre: 'Farol Navideño Cuadrado Panorámico Vintage',
+        descripcion: 'Escena navideña amplia de Santa Claus, renos y árbol con nieve brillante en movimiento continuo. Acabado en bronce envejecido.',
+        precio: 139.00,
+        precio_anterior: 169.00,
+        stock: 5,
+        activo: true,
+        destacado: true,
+        imagen_url: 'img/avcn-10.jpg',
+        video_url: '',
+        especificaciones: {
+            medidas: '22 cm alto x 18 cm ancho',
+            alimentacion: 'Cable USB incluido o 3 pilas AA',
+            musica: '8 melodías navideñas con interruptor'
+        }
+    }
+];
 
-    <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body class="bg-cream text-slate-800 antialiased selection:bg-pine selection:text-white">
+const SupabaseAPI = {
+    async getProductos() {
+        return PRODUCTOS_LOCALES.filter(p => p.activo);
+    },
 
-    <!-- Barra Superior de Confianza -->
-    <div class="bg-pine-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
-        🚚 Envíos rápidos en Lima (<span class="text-amber-300 font-semibold">Contraentrega disponible</span>) • Envíos a todo el Perú
-    </div>
+    async crearPedido(payload) {
+        return {
+            ...payload,
+            id: `CY-${Date.now().toString().slice(-6)}`
+        };
+    },
 
-    <!-- Header / Navegación -->
-    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Marca -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-pine flex items-center justify-center text-amber-300 font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
-                    CY
-                </div>
-                <div class="leading-tight">
-                    <span class="block font-extrabold text-base sm:text-lg text-pine tracking-tight">CompraYa</span>
-                    <span class="block text-[11px] font-semibold uppercase tracking-widest text-amber-700">by Avril Store</span>
-                </div>
-            </a>
-
-            <!-- Botón Carrito -->
-            <button id="open-cart-btn" type="button" aria-label="Abrir carrito de pedidos"
-                class="relative inline-flex items-center gap-2.5 bg-pine hover:bg-pine-light text-white font-semibold text-sm px-4 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
-                <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                </svg>
-                <span>Mi Pedido</span>
-                <span id="cart-badge" class="bg-crimson text-white text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">
-                    0
-                </span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Hero Principal -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-pine via-pine to-pine-dark text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
-        <div class="snow-overlay pointer-events-none" aria-hidden="true"></div>
-        
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center max-w-3xl">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
-                🎄 Colección Navidad 2026 • Stock Limitado
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-                Ilumina esta Navidad con nuestros <span class="text-amber-300">Faroles con Nieve en Movimiento</span>
-            </h1>
-            <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-                Efecto continuo de nieve brillante, luz LED cálida y melodías navideñas. Funcionan con cable USB incluido o pilas. Probados uno por uno antes del envío.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <a href="#catalogo" class="w-full sm:w-auto bg-gold-light hover:bg-amber-400 text-pine-dark font-extrabold px-7 py-3.5 rounded-xl shadow-lg shadow-black/20 transition-all text-base">
-                    Ver Modelos Disponibles ↓
-                </a>
-                <span class="text-xs text-stone-300 flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    Garantía de funcionamiento verificado
-                </span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Garantías / Beneficios Rápidos -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-stone-200/80 flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">🎥</div>
-                <div>
-                    <h2 class="font-bold text-sm text-slate-900">Probados antes del envío</h2>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Te enviamos un video real por WhatsApp de tu farol encendido antes de despacharlo.</p>
-                </div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-stone-200/80 flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 text-xl">🛡️</div>
-                <div>
-                    <h2 class="font-bold text-sm text-slate-900">Contraentrega en Lima</h2>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Paga al recibir en Lima Metropolitana o mediante Yape, Plin y transferencia.</p>
-                </div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-stone-200/80 flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-red-100 text-crimson flex items-center justify-center shrink-0 text-xl">📦</div>
-                <div>
-                    <h2 class="font-bold text-sm text-slate-900">Envíos a todo el Perú</h2>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Despachos diarios embalados con protección por Shalom y Olva Courier.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Catálogo Dinámico -->
-    <main id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-crimson">Catálogo Oficial</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Elige tu Farol Navideño</h2>
-            </div>
-            <p class="text-sm text-slate-500">Selecciona uno o varios modelos y confirma tu pedido directo por WhatsApp.</p>
-        </div>
-
-        <!-- Estado de carga -->
-        <div id="catalog-loader" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl p-6 border border-stone-200 animate-pulse h-96"></div>
-            <div class="bg-white rounded-2xl p-6 border border-stone-200 animate-pulse h-96"></div>
-        </div>
-
-        <!-- Estado de error -->
-        <div id="catalog-error" class="hidden bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
-            <p class="text-crimson font-bold text-base">No pudimos cargar el catálogo en este momento</p>
-            <p class="text-sm text-slate-600 mt-1">Verifica tu conexión o escríbenos directamente para enviarte los modelos por WhatsApp.</p>
-            <button id="retry-load-btn" type="button" class="mt-4 bg-crimson text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-crimson-dark transition">
-                Reintentar carga
-            </button>
-        </div>
-
-        <!-- Grilla de productos -->
-        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-pine-dark text-stone-300 py-10 px-4 sm:px-6 border-t border-pine-light/30">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <p class="font-extrabold text-white text-base">CompraYa by Avril Store</p>
-                <p class="text-xs text-stone-400 mt-1">Productos importados seleccionados • Lima, Perú</p>
-            </div>
-            <p class="text-xs text-stone-400">© 2026 CompraYa by Avril Store. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- Modal de Video Demostrativo -->
-    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/10">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                <h3 id="video-modal-title" class="text-white font-bold text-sm truncate pr-4">Demostración del Farol</h3>
-                <button id="close-video-modal" type="button" class="text-stone-400 hover:text-white p-1 text-lg leading-none">✕</button>
-            </div>
-            <div class="bg-black aspect-video flex items-center justify-center">
-                <video id="video-modal-player" controls playsinline class="w-full h-full object-contain"></video>
-            </div>
-        </div>
-    </div>
-
-    <!-- Drawer Lateral del Carrito / Checkout -->
-    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
-    <aside id="cart-drawer" aria-label="Carrito de compras"
-        class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        
-        <!-- Cabecera Carrito -->
-        <div class="px-5 py-4 bg-pine text-white flex items-center justify-between">
-            <div>
-                <h2 class="font-extrabold text-lg">Tu Pedido</h2>
-                <p class="text-xs text-amber-300">Completa tus datos para enviar por WhatsApp</p>
-            </div>
-            <button id="close-cart-btn" type="button" aria-label="Cerrar carrito" class="text-stone-300 hover:text-white p-2 text-xl leading-none">✕</button>
-        </div>
-
-        <!-- Lista de Productos en Carrito -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-
-        <!-- Formulario Checkout y Total -->
-        <div id="cart-footer" class="border-t border-stone-200 bg-stone-50 p-5 space-y-4">
-            <div class="flex items-center justify-between text-base font-extrabold text-slate-900">
-                <span>Total estimado:</span>
-                <span id="cart-total" class="text-xl text-pine">S/ 0.00</span>
-            </div>
-
-            <form id="checkout-form" class="space-y-3" novalidate>
-                <div>
-                    <label for="customer-name" class="block text-xs font-bold text-slate-700 mb-1">Nombre y Apellido *</label>
-                    <input type="text" id="customer-name" required placeholder="Ej. María Mendoza"
-                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-pine">
-                </div>
-
-                <div>
-                    <label for="customer-phone" class="block text-xs font-bold text-slate-700 mb-1">Celular / WhatsApp *</label>
-                    <input type="tel" id="customer-phone" required placeholder="Ej. 987654321"
-                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-pine">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label for="delivery-type" class="block text-xs font-bold text-slate-700 mb-1">Modalidad *</label>
-                        <select id="delivery-type" class="w-full px-3 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-pine">
-                            <option value="lima_contraentrega">Lima (Contraentrega)</option>
-                            <option value="lima_adelantado">Lima (Yape / Plin)</option>
-                            <option value="provincia_shalom">Provincia (Shalom/Olva)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="customer-district" class="block text-xs font-bold text-slate-700 mb-1">Distrito / Ciudad *</label>
-                        <input type="text" id="customer-district" required placeholder="Ej. Miraflores / Cusco"
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-pine">
-                    </div>
-                </div>
-
-                <p id="form-error-msg" class="hidden text-xs font-semibold text-crimson bg-red-50 px-3 py-2 rounded-lg"></p>
-
-                <button id="submit-order-btn" type="submit"
-                    class="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95">
-                    <span>Confirmar y Pedir por WhatsApp</span>
-                </button>
-            </form>
-        </div>
-    </aside>
-
-    <!-- Notificación Toast -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-pine-dark text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full shadow-xl border border-white/10">
-        Producto agregado al pedido
-    </div>
-
-    <!-- Scripts Modulares -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/config.js"></script>
-    <script src="js/supabase.js?v=2"></script>
-    <script src="js/cart.js"></script>
-    <script src="js/app.js"></script>
-</body>
-</html>
+    async notificarN8N(pedidoCompleto) {
+        if (typeof CONFIG === 'undefined' || !CONFIG.N8N_WEBHOOK_URL) return;
+        try {
+            await fetch(CONFIG.N8N_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    evento: 'nuevo_pedido_web',
+                    tienda: CONFIG.STORE_NAME,
+                    pedido: pedidoCompleto
+                })
+            });
+        } catch (err) {
+            console.warn('Webhook n8n no respondió:', err);
+        }
+    }
+};
