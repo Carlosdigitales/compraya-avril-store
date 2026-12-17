@@ -1,16 +1,16 @@
 // Catálogo local directo (sin depender de Supabase)
 const PRODUCTOS_LOCALES = [
     {
-        id: 'farol-santa-nieve',
-        nombre: 'Farol Navideño Musical con Nieve - Santa Claus',
-        descripcion: 'Farol vintage con efecto continuo de nieve brillante, luz LED cálida y melodías navideñas clásicas. Ideal para sala, escritorio o regalo.',
+        id: 'farol-hexagonal-nieve',
+        nombre: 'Farol Navideño Clásico con Nieve en Movimiento',
+        descripcion: 'Farol hexagonal estilo vintage con efecto continuo de nieve brillante, luz LED cálida y melodías navideñas. Disponible en 4 modelos.',
         precio: 129.00,
         precio_anterior: 159.00,
         stock: 8,
         activo: true,
         destacado: true,
-        imagen_url: 'img/farol-santa.jpg', // <-- Cambia por el nombre exacto de tu foto en web-faroles/img/
-        video_url: '', // Opcional: pega enlace a video si tienes
+        imagen_url: 'img/avcn-08.jfif',
+        video_url: '',
         especificaciones: {
             medidas: '26 cm alto x 12 cm ancho',
             alimentacion: 'Cable USB incluido o 3 pilas AA',
@@ -18,18 +18,35 @@ const PRODUCTOS_LOCALES = [
         }
     },
     {
-        id: 'farol-muneco-nieve',
-        nombre: 'Farol Navideño Musical con Nieve - Muñeco de Nieve',
-        descripcion: 'Diseño navideño con nieve giratoria en movimiento continuo y luz LED cálida. Probado antes del envío.',
-        precio: 129.00,
-        precio_anterior: 159.00,
+        id: 'farol-quinque-nieve',
+        nombre: 'Farol Navideño Tipo Quinqué con Nieve',
+        descripcion: 'Diseño elegante tipo lámpara de kerosene con nieve giratoria en movimiento continuo y luz LED cálida. Disponible en 3 modelos.',
+        precio: 119.00,
+        precio_anterior: 149.00,
         stock: 6,
         activo: true,
         destacado: true,
-        imagen_url: 'img/farol-muneco.jpg', // <-- Cambia por el nombre exacto de tu foto en web-faroles/img/
+        imagen_url: 'img/avcn-09.jfif',
         video_url: '',
         especificaciones: {
-            medidas: '26 cm alto x 12 cm ancho',
+            medidas: '24 cm alto x 10 cm ancho',
+            alimentacion: 'Cable USB incluido o 3 pilas AA',
+            musica: '8 melodías navideñas con interruptor'
+        }
+    },
+    {
+        id: 'farol-cuadrado-panoramico',
+        nombre: 'Farol Navideño Cuadrado Panorámico Vintage',
+        descripcion: 'Escena navideña amplia de Santa Claus, renos y árbol con nieve brillante en movimiento continuo. Acabado en bronce envejecido.',
+        precio: 139.00,
+        precio_anterior: 169.00,
+        stock: 5,
+        activo: true,
+        destacado: true,
+        imagen_url: 'img/avcn-10.jpg',
+        video_url: '',
+        especificaciones: {
+            medidas: '22 cm alto x 18 cm ancho',
             alimentacion: 'Cable USB incluido o 3 pilas AA',
             musica: '8 melodías navideñas con interruptor'
         }
